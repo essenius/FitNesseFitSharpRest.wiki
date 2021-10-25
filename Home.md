@@ -14,4 +14,4 @@ FitNesse was intended to perform automated functional acceptance testing at the 
 
 This repo contains a fixture that allows you to test REST services and examine the payloads. It supports XML, JSON and plain text payloads.
 
-Let's get started with the different types of [REST Requests](1-REST-Requests).
+Let's get started with the different types of [REST Requests](1-REST-Requests). Or go directly to Handling [JSON](2-Handling-JSON-Payloads) , [XML](3-Handling-XML-Payloads)  or [Text](4-Handling-Text-Payloads) payloads. You can also check the [Reference](5-Reference)
