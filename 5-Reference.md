@@ -297,6 +297,7 @@ JSON|JPath|Customer[12].Addr.Id|First is 1
 XML|XPath|/a:feed/a:entry[3]//m:properties/d:Id|First is 0
 TEXT|Regex|Content-Length: (/d+)|Returns value between ()
 
+These are the available instructions in the Content Handler fixture:
 
 Add To At|Add the content of an object into another object
 --|--
