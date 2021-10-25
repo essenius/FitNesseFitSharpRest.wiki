@@ -74,9 +74,11 @@ The fixture has the following functions:
 Properties are functions that you can use for both set and get operations. If it helps for readability you can prepend the fixture with Set or Get to make the operation explicit, but it is not mandatory. If the property operation has a parameter then it is assumed to be a set, and otherwise it is a get. Set operations do not return a value, and get operations obviously return the value of the property.
 
 End Point|Sets or gets the end point for the service (base URL)
+--|--
 Example(s): |\| End Point \| http:/mymachine.mydomain.com \|<br/>\| $endPoint= \| End Point \|
 
 Request Body|Sets or gets the payload for the REST request
+--|--
 Example(s):	|\| Set Request Body \| {"value":"test data"} \|<br/>\| $body= \| Request Body \|<br/>\| show \| Get Request Body \|
 
 
