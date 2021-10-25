@@ -14,4 +14,4 @@ FitNesse was intended to perform automated functional acceptance testing at the 
 
 This repo contains a fixture that allows you to test REST services and examine the payloads. It supports XML, JSON and plain text payloads.
 
-Let's get started with [Post and Delete requests](1-Post-And-Delete-Requests).
+Let's get started with the different types of [REST Requests](1-REST-Requests).
