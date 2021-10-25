@@ -87,7 +87,7 @@ Unlike properties, functions only support one operation: get, set or execute a c
 
 Request Headers|Returns the request headers
 --|--
-In: Optional list of headers to return the values from, in the standard FitNesse list format|Out:  the request headers separated by new-line (\\n) in a string. Format is `key: value`.
+In: Optional list of headers<br/>to return the values from,<br/>in the standard FitNesse list format|Out:  the request headers separated by new-line (\\n) in a string. Format is `key: value`.
 Example(s):|	\| show \| Request Headers \| [Content-Type, Content-Length] \|
 
 Request Headers Without|Returns the request headers except for those in the list
@@ -95,7 +95,7 @@ Request Headers Without|Returns the request headers except for those in the list
 In: list of headers that should not be shown.|Out:  the request headers separated by new-line (\\n) in a string. Format is `key: value.`
 Example(s):	|\| show \| Request Headers Without \| [Authorization] \|
 
-Response|Returns the response payload (serialized to string). Can only be used after executing a `Send To` command
+Response|Returns the response payload (serialized to string).<br/>Can only be used after executing a `Send To` command
 --|--
 In: -	|Out:  the response string
 Example(s):	|\| $responseString= \| Response \| 
@@ -105,14 +105,14 @@ Response Code|Return the HTTP response code of the REST request
 In: -|	Out:  the (numerical) response code.
 Example(s):	|\| check \| Response Code \| 201 \|
 
-Response Code| Description	Return a description of the HTTP response code
+Response Code Description|Return a description of the HTTP response code
 --|--
 In: -	|Out:  the (numerical) response code.
 Example(s):	|\| check \| Response Code Description \| Created \|
 
 Response Headers|Returns the response headers
 --|--
-In: Optional list of headers to return the values from (FitNesse list format)| Out: the response headers separated by new-line (\\n) in a string. Format is `key: value`.
+In: Optional list of headers to return<br/>the values from (FitNesse list format)| Out: the response headers separated by new-line (\\n) in a string. Format is `key: value`.
 Example(s):	|\| show \| Response Headers \| [Content-Type, Content-Length, Date] \|
 
 Response Headers Without|Returns the response headers except for those in the list
@@ -132,21 +132,21 @@ Example(s):	|\| Send \| Get \| to \| /posts/1\|<br/>\| Send \| POST \| to \| /po
 
 Set Request Header To|	Set a request header
 --|--
-In: the request header to be set, the value to be assigned|Out:  -
+In: the request header to be set,<br/>the value to be assigned|Out:  -
 Example(s):	|\| Set Request Header \| Content-Type \| To \| application/json \|
 
 Value From Request Header Matching|Extracts a value from a request header using a regular expression (regex) matcher. In the expression, use parentheses () to indicate the section to be extracted.
 --|--
-In:  request header, match expression|Out: the matched value
+In:  request header,<br/> match expression|Out: the matched value
 Example(s):	|\|$format=\|Value from request header\|Accept\|matching\|application/(.+)\| 
 Note:|Sometimes request headers don’t get set until just before the request gets executed. An example is Content-Length, so you can only interrogate that after the REST call has been made.
 
 Value From Response Header Matching|Extracts a value from a response header using a regular expression (regex) matcher. In the expression, use parentheses () to indicate the section to be extracted.
 --|--
-In:  response header to be examined, the match expression|Out: the matched value
+In:  response header to be examined,<br/> the match expression|Out: the matched value
 Example(s):	|\|$len=\| Value from response header \|Content-Length\| matching \|(\d+)\| 
 
-Value From Response Matching|Extracts a value from a response using a matcher. It uses Regex, XPath or JSON query based on the Content-Type. 
+Value From Response Matching|Extracts a value from a response using a matcher. <br/>It uses Regex, XPath or JSON query based on the Content-Type. 
 --|--
 In:  the match expression|Out:  the matched value
 Example(s):<br/>Text:<br/>JSON:<br/>XML:|\| $id= \| Value from response matching \| "ResponseText":"(\d+)" \|<br/>\| $id= \| Value from response matching \| ResponseText           \|<br/>\| $id= \| Value from response matching \| //a:entry[1]//d:Id     \|
@@ -321,23 +321,23 @@ In: the required object type, <br/>the string to be transformed|Out: the object,
 Example(s):	|\| $body= \| create \| text \| object from \| {} \|
 Note: |Valid values for object type are json, text and xml
 
-Create Object From Type In Assembly [With Params]|Create an object modeled after a class in a .Net assembly
+Create Object From Type In Assembly<br/>[With Params]|Create an object modeled after a class in a .Net assembly
 --|--
-In: the required object type, the name of the class, the assembly name [, the parameter list]|Out: the object, to be assigned to a FitNesse symbol
+In: the required object type,<br/> the name of the class,<br/> the assembly name<br/> [, the parameter list]|Out: the object, to be assigned to a FitNesse symbol
 Example(s):	|\|Create\|json\|object from type\|RestTests.ManyTypes\|in assembly\|RestTests.dll\|
 Note:|Valid values for object type are json, text and xml
 
-Delete From	Delete a property
+Delete From|Delete a property
 --|--
 In: the property query,<br/>the object to be used|Out: whether or not the operation succeeded
 Example(s):	|\| delete \| StringArray[1] \| from \| $testobject \|
 
 Evaluate On|Evaluate a query<br/>(regex for TEXT, JPath for JSON, XPath for XML)
 --|--
-In: the evaluate query<br/>the object to be used|Out: the result of the evaluation
+In: the evaluate query<,br/>the object to be used|Out: the result of the evaluation
 Example(s):	|\| $result= \| evaluate \|/a/b[@class=’q’]\| on \| $testobject \|
 
-Load Object From	Create a new object from file content. It will establish the format by trying to parse it into each of the supported formats, and using the format for which parsing succeeds. 
+Load Object From|Create a new object from file content. It will establish the format by trying to parse it into each of the supported formats, and using the format for which parsing succeeds. 
 --|--
 In: the path to the file|Out: the object, to be assigned to a FitNesse symbol
 Example(s):	|\| $body= \| Load Object From \| c:\data\test.json \|
@@ -350,7 +350,7 @@ Example(s):	|\| show \| properties \| Customer.addr \|of \| $response \|
 
 Property Set Of Contains Value Like|Return whether any of the specified properties contain a value matching the specified glob (with *? wildcards). 
 --|--
-In: the property query (can be empty, then “all” is assumed),<br/>the object to be used,<br/>the glob pattern to match|Out: whether or not the value of any of the specified properties matches the glob pattern
+In: the property query (can be<br/>empty, then “all” is assumed),<br/>the object to be used,<br/>the glob pattern to match|Out: whether or not the value of any of the specified properties matches the glob pattern
 Example(s):	|\| property set \| "(.*?)" \| of \| $textObject \| contains value like \| Test \|
 
 Property Type Of|Return the type of a property
