@@ -62,6 +62,6 @@ We can validate that it’s there via a query:
 |Property                         |Type         |Value                     |
 |$xpath/a:contributor[1]/a:name[1]|System.String|John Doe                  |
 ```
-![Query Showing Added Property](images/QuerryShowingAddedProperty.png)
+![Query Showing Added Property](images/QueryShowingAddedProperty.png)
 
 Now we have a feel for both JSON and XML payloads, let's have a look at the last one, [text payloads](4-Handling-Text-Payloads).

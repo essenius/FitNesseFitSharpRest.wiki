@@ -62,8 +62,8 @@ Let’s have a look at the C# object:
 ```
 Here is how to create a JSON object from this:
 ```
-!|script     |Content Handler                                                                               |
-|$testobject=|Create|json|object from type|RestTests.ManyTypes|in assembly|${RestTestDll}|with params|[true]|
+!|script     |Content Handler                                                                              |
+|$testobject=|Create|json|object from type|RestTests.ManyTypes|in assembly|RestTests.dll|with params|[true]|
 ```
 The command will instantiate a `ManyTypes` object by calling its constructor with a `bool` parameter, and will then convert that into a JSON object, including all assigned values. Let’s have a look what we can do with this.
 
