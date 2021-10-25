@@ -81,4 +81,290 @@ Request Body|Sets or gets the payload for the REST request
 --|--
 Example(s):	|\| Set Request Body \| {"value":"test data"} \|<br/>\| $body= \| Request Body \|<br/>\| show \| Get Request Body \|
 
+### Fixture Functions
+Unlike properties, functions only support one operation: get, set or execute a command. You can’t add `get` or `set` to them. Convention is that setters already have an explicit set. Getters don’t, because it reads more naturally to have a line like |show|Response| than |show|Get Response|.
 
+
+Request Headers|Returns the request headers
+--|--
+In: Optional list of headers to return the values from, in the standard FitNesse list format|Out:  the request headers separated by new-line (\\n) in a string. Format is `key: value`.
+Example(s):|	\| show \| Request Headers \| [Content-Type, Content-Length] \|
+
+Request Headers Without|Returns the request headers except for those in the list
+--|--
+In: list of headers that should not be shown.|Out:  the request headers separated by new-line (\\n) in a string. Format is `key: value.`
+Example(s):	|\| show \| Request Headers Without \| [Authorization] \|
+
+Response|Returns the response payload (serialized to string). Can only be used after executing a `Send To` command
+--|--
+In: -	|Out:  the response string
+Example(s):	|\| $responseString= \| Response \| 
+
+Response Code|Return the HTTP response code of the REST request
+--|--
+In: -|	Out:  the (numerical) response code.
+Example(s):	|\| check \| Response Code \| 201 \|
+
+Response Code| Description	Return a description of the HTTP response code
+--|--
+In: -	|Out:  the (numerical) response code.
+Example(s):	|\| check \| Response Code Description \| Created \|
+
+Response Headers|Returns the response headers
+--|--
+In: Optional list of headers to return the values from (FitNesse list format)| Out: the response headers separated by new-line (\\n) in a string. Format is `key: value`.
+Example(s):	|\| show \| Response Headers \| [Content-Type, Content-Length, Date] \|
+
+Response Headers Without|Returns the response headers except for those in the list
+--|--
+In: list of headers that should not be shown.|Out: the request headers separated by new-line (\\n) in a string. Format is `key: value`.
+Example(s):	|\| show \| Response Headers Without \| [WWw-Authenticate] \|
+
+Response Object|Try to create a JSON, XML or Text object from the response by parsing the response string
+--|--
+In: -|Out: the response object which can be used as parameter in content handlers and other fixtures
+Example(s): |	\| $responseObject= \| Response Object \| 
+
+Send To [With Body]|Send a REST request to an endpoint
+--|--
+In: the verb (GET, POST, etc.),<br/>the relative URL to the service<br/>[,  payload] in cased of With Body|Out: whether or not the operation succeeded
+Example(s):	|\| Send \| Get \| to \| /posts/1\|<br/>\| Send \| POST \| to \| /posts \| with body \| {"body"":"test"} \| 
+
+Set Request Header To|	Set a request header
+--|--
+In: the request header to be set, the value to be assigned|Out:  -
+Example(s):	|\| Set Request Header \| Content-Type \| To \| application/json \|
+
+Value From Request Header Matching|Extracts a value from a request header using a regular expression (regex) matcher. In the expression, use parentheses () to indicate the section to be extracted.
+--|--
+In:  request header, match expression|Out: the matched value
+Example(s):	|\|$format=\|Value from request header\|Accept\|matching\|application/(.+)\| 
+Note:|Sometimes request headers don’t get set until just before the request gets executed. An example is Content-Length, so you can only interrogate that after the REST call has been made.
+
+Value From Response Header Matching|Extracts a value from a response header using a regular expression (regex) matcher. In the expression, use parentheses () to indicate the section to be extracted.
+--|--
+In:  response header to be examined, the match expression|Out: the matched value
+Example(s):	|\|$len=\| Value from response header \|Content-Length\| matching \|(\d+)\| 
+
+Value From Response Matching|Extracts a value from a response using a matcher. It uses Regex, XPath or JSON query based on the Content-Type. 
+--|--
+In:  the match expression|Out:  the matched value
+Example(s):<br/>Text:<br/>JSON:<br/>XML:|\| $id= \| Value from response matching \| "ResponseText":"(\d+)" \|<br/>\| $id= \| Value from response matching \| ResponseText           \|<br/>\| $id= \| Value from response matching \| //a:entry[1]//d:Id     \|
+
+##	Properties for Object Fixture
+The Properties for Object fixture can be used in a decision table, a query table and a table table to check and/or set property values of content objects. 
+
+### Use as Decision Table 
+In a decision table, you can record multiple expectations for values of properties. In XML objects, you specify the properties (elements) you are interested in via an XPath query. With JSON objects, you use a JPath expression. For Text objects, you can use regular expressions. Note that text objects are immutable – access is read-only. The columns that the decision table supports are shown in below Table
+
+Column|Use|Description
+--|--|--
+Property|Input|XPath, JPath or regular expression to identify the property (based on the type of object)
+Value|Input/Output|Value of the property (output only for Text objects)
+Type|Output|The property type. Exact values depend on object type (JSON, XML, Text). Text objects infer the type from the value.
+Value was set|Output|Whether the value of the property was changed by this line
+
+Some examples using a JSON object:
+```
+!|decision: properties for object|$testobject          |
+|Property                        |Type? |Value?        |
+|StringArray                     |Array |["hi","there"]|
+|DecimalValue                    |Float |300.5         |
+|StringValue                     |String|string value  |
+|DoubleValue                     |Float |~=3.14159     |
+```
+![Properties For Object as decision table](images/DecisionPropertiesForObject.png)
+
+Here we use the decision table only to check types and values of several properties that happen to have names identifying their .Net types. Column names ending with question marks are fixture outputs, and others are inputs. The `Property` field is the identification, and that is always an input field. The `Type` field is always an output field, and `Value` can be both. It is used here as output, so you can use it to check the current values against an expectation.
+
+If you use `Value` as input, then the fixture will try to set the value. The `Value Was Set` column reports whether the value was actually changed. Here is an example:
+```
+!|decision: properties for object|$testobject                                              |
+|Property                        |Value                               |Value was set?|Type?|
+|NonExistingValue                |irrelevant value                    |false         |     |
+|GuidValue                       |CAFECAFE-CAFE-CAFE-CAFE-CAFECAFECAFE|true          |Guid |
+|DateValue                       |23-02-1965 16:10                    |true          |Date |
+```
+
+![Properties For Object as decision table with Was Set](images/DecisionPropertiesForObjectCAFE.png)
+
+This capability only works for properties that exist already, so you can’t create properties in this way, only update their value.
+
+You can also use the Value column twice (once as input and once as output) – then the output will be the value after assignment. Note that this behavior is irrespective of where you place the column in the table. FitNesse first handles all input columns, and then all output columns.
+
+```
+!|decision: properties for object|$testobject                           |
+|Property                        |Value           |Value was set?|Value?|
+|LongValue                       |9007199254740992|true          |      |
+|DecimalValue                    |450.3           |true          |      |
+|ShortValue                      |-32768          |true          |      |
+|StringValue                     |clean code      |true          |      |
+```
+
+![Properties For Object as decision table with two value columns](images/DecisionPropertiesForObject2values.png)
+
+### Use as a (Subset) Query Table
+
+The `Properties for Object` fixture also exposes a Query interface. This means you can also use it in query tables and subset query tables. You use the column names `Property`, `Type` and `Value`, as in the decision table. `Value was set` is not available since the query table is read only.
+
+If you want to check the whole set of properties you can use the query table; if you only want to check a few properties and ignore the rest you use the subset table.
+
+Example of a subset table which checks types and values of 3 properties:
+
+```
+!|subset query: properties for object|$testobject                                 |
+|Property                            |Type   |Value                               |
+|LongValue                           |Integer|9007199254740992                    |
+|StringValue                         |String |clean code                          |
+|GuidValue                           |Guid   |cafecafe-cafe-cafe-cafe-cafecafecafe|
+```
+![Properties For Object as Subset Query table](images/SubsetQueryPropertiesForObjectCAFE.png)
+
+With an extra parameter in the header (a JPath expression for JSON objects, an XPath expression for XML objects or a regular expression for Text objects), you can define the scope of the properties to be checked . Note that we now use a query and not a subset query – so these are all the properties matching the JPath expression `StringArray`:
+
+```
+!| query: properties for object|$testobject|StringArray   |
+|Property                      |Type       |Value         |
+|StringArray                   |Array      |["hi","there"]|
+|StringArray[0]                |String     |hi            |
+|StringArray[1]                |String     |there         |
+```
+
+![Properties For Object as Query table with Parameter](images/QueryPropertiesForObjectStringArray.png)
+
+For text objects, we simulate properties via groups in regular expressions. Since these simulated properties don’t have names, we replace them by a regular expression that exactly gives the Xth result, where x is the match number. The property types are inferred from the value. Below example shows a query extracting all numbers, and the words true and numbers, executed on a text object `$obj` with content `contains 21, 3000000000, 51.6 and no other true numbers`. 
+
+```
+!define regex {((\b\d+(\.\d+)?)|true|numbers)}
+!define multiregex {(?:${regex}.*?)}
+
+|query:properties for object|$obj          |${regex}  |
+|Property                   |Type          |Value     |
+|${multiregex}!-{1}-!       |System.Int32  |21        |
+|${multiregex}!-{2}-!       |System.Int64  |3000000000|
+|${multiregex}!-{3}-!       |System.Double |51.6      |
+|${multiregex}!-{4}-!       |System.Boolean|true      |
+|${multiregex}!-{5}-!       |System.String |numbers   |
+```
+![Properties For Object as Query table with Regex](images/QueryPropertiesForObjectRegex.png)
+
+To dissect the regular expression a bit:
+Regex|Meaning
+--|--
+(	|Start of group to be matched
+  (|	Start of group matching numbers
+    \\b|	Word boundary
+    \\d+|	One or more digits
+    (\\.\\d+)?|	Zero or one occurrences of a group of a dot and one or more digits (i.e. fraction)
+  )|End of group matching numbers
+  \| |Alternative
+  true|	Text true
+  \| |	Alternative
+  numbers |	Text numbers
+) |	End of group to be matched
+
+You can also use this way of simulating properties in text objects with decision tables:
+
+```
+|decision:properties for object|$obj                |
+|Property                      |Type?        |Value?|
+|${multiregex}!-{3}-!          |System.Double|51.6  |
+```
+
+![Properties For Object as Decision table with Regex](images/DecisionPropertiesForObjectRegex.png)
+
+### Use as a Table Table
+
+If you only want to see the properties with their types and values, you can use the table table. Its header is very similar to the query table, and you don’t need to specify any columns; they will be filled in automatically. So if you specify 
+
+```
+!|table: properties for object|$testobject|StringArray|
+```
+
+the result will be similar to:
+
+![Properties For Object as Table table](images/TablePropertiesForObjectJSON.png)
+
+## Content Handler
+
+The Content handler script gives access to handling of content in JSON an XML format, and also to some extent in text format. It does not have parameters.
+
+The language used for locators/queries is dependent on the content type, as per the table below
+
+Format|Language|Example|Note
+--|--|--|--
+JSON|JPath|Customer[12].Addr.Id|First is 1
+XML|XPath|/a:feed/a:entry[3]//m:properties/d:Id|First is 0
+TEXT|Regex|Content-Length: (/d+)|Returns value between ()
+
+
+Add To At|Add the content of an object into another object
+--|--
+in: the object to add,<br/>the object to be added to,<br/>the locator where it needs to be added|Out: whether or not the operation succeeded
+Example(s):	|\| Add \| $contributor \| to \| $article \| at \| //a:entry[2]//m:properties \|
+Note:|not supported for text objects
+
+Classes In|Return a list of classes in an assembly
+--|--
+In: the path to the assembly|Out: list of classes in that assembly
+Example(s):	|\| show \| classes in \| RestTests.dll \|
+
+Create Object From|Create a new object from a string. It will establish the format by trying to parse it into each of the supported formats, and using the format for which parsing succeeds. 
+--|--
+In: the string to be transformed|Out: the object, to be assigned to a FitNesse symbol
+Example(s):	|\| $body= \| Create Object From \| {} \|
+Note:| Parsing a string to text always succeeds. So if the string can’t be parsed to JSON or XML, it will return as a TEXT object
+
+Create Object From|Create a new object of a specified type from a string
+--|--
+In: the required object type, <br/>the string to be transformed|Out: the object, to be assigned to a FitNesse symbol
+Example(s):	|\| $body= \| create \| text \| object from \| {} \|
+Note: |Valid values for object type are json, text and xml
+
+Create Object From Type In Assembly [With Params]|Create an object modeled after a class in a .Net assembly
+--|--
+In: the required object type, the name of the class, the assembly name [, the parameter list]|Out: the object, to be assigned to a FitNesse symbol
+Example(s):	|\|Create\|json\|object from type\|RestTests.ManyTypes\|in assembly\|RestTests.dll\|
+Note:|Valid values for object type are json, text and xml
+
+Delete From	Delete a property
+--|--
+In: the property query,<br/>the object to be used|Out: whether or not the operation succeeded
+Example(s):	|\| delete \| StringArray[1] \| from \| $testobject \|
+
+Evaluate On|Evaluate a query<br/>(regex for TEXT, JPath for JSON, XPath for XML)
+--|--
+In: the evaluate query<br/>the object to be used|Out: the result of the evaluation
+Example(s):	|\| $result= \| evaluate \|/a/b[@class=’q’]\| on \| $testobject \|
+
+Load Object From	Create a new object from file content. It will establish the format by trying to parse it into each of the supported formats, and using the format for which parsing succeeds. 
+--|--
+In: the path to the file|Out: the object, to be assigned to a FitNesse symbol
+Example(s):	|\| $body= \| Load Object From \| c:\data\test.json \|
+Note:|If the file contains binary data, an ArgumentException will be thrown. If the file does not contain binary data and can’t be parsed to JSON or XML, it will return as a TEXT object.
+
+Properties Of|Return locators to all properties of a certain element in the object
+--|--
+In: the object to be used,<br/>the property query to start|	Out: a list of locators (unique paths to the properties)
+Example(s):	|\| show \| properties \| Customer.addr \|of \| $response \| 
+
+Property Set Of Contains Value Like|Return whether any of the specified properties contain a value matching the specified glob (with *? wildcards). 
+--|--
+In: the property query (can be empty, then “all” is assumed),<br/>the object to be used,<br/>the glob pattern to match|Out: whether or not the value of any of the specified properties matches the glob pattern
+Example(s):	|\| property set \| "(.*?)" \| of \| $textObject \| contains value like \| Test \|
+
+Property Type Of|Return the type of a property
+--|--
+In: the property query,<br/>the object to be used|Out: the property type, null if not found
+Example(s):	|\| $type= \|property type \| Customer.id \|of \| $response \| 
+
+Property Value Of|Return the value of a property
+--|--
+In: the property query,<br/>the object to be used|Out: the property value, null if not found
+Example(s):	|\| $id= \|property value \| Customer.id \|of \| $response \| 
+
+Set Property Value Of To|Set the value of an existing property
+--|--
+In: the required property query, <br/>the object to be used,<br/>the new value|Out: whether or not the operation succeeded
+Example(s):	|\|set property value\|Customer.addr.city\|of\|$response\|to\|Rotterdam\|
+Note:|Cannot be used to create new properties, only change the value of existing ones
