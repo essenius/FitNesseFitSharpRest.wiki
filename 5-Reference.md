@@ -299,7 +299,7 @@ TEXT|Regex|Content-Length: (/d+)|Returns value between ()
 
 These are the available instructions in the Content Handler fixture:
 
-Add To At|Add the content of an object into another object
+<div style="width:200px">Add To At</div|<div style="width:600px">Add the content of an object into another object</div>
 --|--
 in: the object to add,<br/>the object to be added to,<br/>the locator where it needs to be added|Out: whether or not the operation succeeded
 Example(s):	|\| Add \| $contributor \| to \| $article \| at \| //a:entry[2]//m:properties \|
