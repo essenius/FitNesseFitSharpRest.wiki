@@ -28,3 +28,5 @@ Note the use of !- and -! around the regular expression. This is to tell FitNess
 ![Table Properties For Object with Regex](images/TablePropertiesForObjectRegex.png)
 
 You can also use the other tables as described in the JSON and XML examples. Even changing and deleting works to some extent. 
+
+NOw you have had a bird's eye view of the REST fixture, why don't you check out the [Reference](5-Reference)?
