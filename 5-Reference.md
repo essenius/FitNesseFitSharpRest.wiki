@@ -3,7 +3,7 @@
 When you create a set of test cases for a project, there are some things that will be the same across. You can specify these in the configuration fixture Rest Config, which is a table table.
 
 Configuration Item|Meaning|Value if not specified
---|--|--
+:--|:--|:--
 ContentTypeMapping|See description below|application/xml: xml<br/>application/json: json<br/>default: json
 DefaultAccept|Default Accept header|application/xml,application/json;q=0.9,*/*;q=0.8
 DefaultContentType|Default content type for the request|application/json
@@ -73,82 +73,110 @@ The fixture has the following functions:
 ### Fixture Properties
 Properties are functions that you can use for both set and get operations. If it helps for readability you can prepend the fixture with Set or Get to make the operation explicit, but it is not mandatory. If the property operation has a parameter then it is assumed to be a set, and otherwise it is a get. Set operations do not return a value, and get operations obviously return the value of the property.
 
-End Point|Sets or gets the end point for the service (base URL)
---|--
+||End Point|
+--|:--
+Description: |Sets or gets the end point for the service (base URL)
 Example(s): |\| End Point \| http:/mymachine.mydomain.com \|<br/>\| $endPoint= \| End Point \|
 
-Request Body|Sets or gets the payload for the REST request
---|--
+||Request Body|
+--|:--
+Description:|Sets or gets the payload for the REST request
 Example(s):	|\| Set Request Body \| {"value":"test data"} \|<br/>\| $body= \| Request Body \|<br/>\| show \| Get Request Body \|
 
 ### Fixture Functions
 Unlike properties, functions only support one operation: get, set or execute a command. You can’t add `get` or `set` to them. Convention is that setters already have an explicit set. Getters don’t, because it reads more naturally to have a line like |show|Response| than |show|Get Response|.
 
 
-Request Headers|Returns the request headers
---|--
-In: Optional list of headers<br/>to return the values from,<br/>in the standard FitNesse list format|Out:  the request headers separated by new-line (\\n) in a string. Format is `key: value`.
+||Request Headers|
+--|:--
+Description:|Returns the request headers
+In:|Optional list of headers<br/>to return the values from,<br/>in the standard FitNesse list format
+Out:| the request headers separated by new-line (\\n) in a string. Format is `key: value`.
 Example(s):|	\| show \| Request Headers \| [Content-Type, Content-Length] \|
 
-Request Headers Without|Returns the request headers except for those in the list
---|--
-In: list of headers that should not be shown.|Out:  the request headers separated by new-line (\\n) in a string. Format is `key: value.`
-Example(s):	|\| show \| Request Headers Without \| [Authorization] \|
+||Request Headers Without|
+--|:--
+Description:|Returns the request headers except for those in the list
+In: |list of headers that should not be shown.
+Out:| the request headers separated by new-line (\\n) in a string. Format is `key: value.`
+Example(s):| \| show \| Request Headers Without \| [Authorization] \|
 
-Response|Returns the response payload (serialized to string).<br/>Can only be used after executing a `Send To` command
---|--
-In: -	|Out:  the response string
-Example(s):	|\| $responseString= \| Response \| 
+||Response|
+--|:--
+Description:|Returns the response payload (serialized to string).<br/>Can only be used after executing a `Send To` command
+In:| -	
+Out:| the response string
+Example(s):|	|\| $responseString= \| Response \| 
 
-Response Code|Return the HTTP response code of the REST request
---|--
-In: -|	Out:  the (numerical) response code.
+||Response Code|
+--|:--
+Description:|Return the HTTP response code of the REST request
+In:| -
+Out:|the (numerical) response code.
 Example(s):	|\| check \| Response Code \| 201 \|
 
-Response Code Description|Return a description of the HTTP response code
---|--
-In: -	|Out:  the (numerical) response code.
+||Response Code Description|
+--|:--
+Description:|Return a description of the HTTP response code
+In:| -	
+Out:| the (numerical) response code.
 Example(s):	|\| check \| Response Code Description \| Created \|
 
-Response Headers|Returns the response headers
---|--
-In: Optional list of headers to return<br/>the values from (FitNesse list format)| Out: the response headers separated by new-line (\\n) in a string. Format is `key: value`.
+||Response Headers|
+--|:--
+Description:|Returns the response headers
+In: | Optional list of headers to return the values from (FitNesse list format)
+Out:| the response headers separated by new-line (\\n) in a string. Format is `key: value`.
 Example(s):	|\| show \| Response Headers \| [Content-Type, Content-Length, Date] \|
 
-Response Headers Without|Returns the response headers except for those in the list
---|--
-In: list of headers that should not be shown.|Out: the request headers separated by new-line (\\n) in a string. Format is `key: value`.
+||Response Headers Without|
+--|:--
+Description:|Returns the response headers except for those in the list
+In:| list of headers that should not be shown.
+Out:| the request headers separated by new-line (\\n) in a string. Format is `key: value`.
 Example(s):	|\| show \| Response Headers Without \| [WWw-Authenticate] \|
 
-Response Object|Try to create a JSON, XML or Text object from the response by parsing the response string
---|--
-In: -|Out: the response object which can be used as parameter in content handlers and other fixtures
+||Response Object|
+--|:--
+Description:|Try to create a JSON, XML or Text object from the response by parsing the response string
+In:| -
+Out:|the response object which can be used as parameter in content handlers and other fixtures
 Example(s): |	\| $responseObject= \| Response Object \| 
 
-Send To [With Body]|Send a REST request to an endpoint
---|--
-In: the verb (GET, POST, etc.),<br/>the relative URL to the service<br/>[,  payload] in cased of With Body|Out: whether or not the operation succeeded
+||Send To [With Body]|
+--|:--
+Description:|Send a REST request to an endpoint
+In:| the verb (GET, POST, etc.), the relative URL to the service[,  payload] in cased of With Body
+Out:| whether or not the operation succeeded
 Example(s):	|\| Send \| Get \| to \| /posts/1\|<br/>\| Send \| POST \| to \| /posts \| with body \| {"body"":"test"} \| 
 
-Set Request Header To|	Set a request header
---|--
-In: the request header to be set,<br/>the value to be assigned|Out:  -
+||Set Request Header To|
+--|:--
+Description:|	Set a request header
+In:| the request header to be set, the value to be assigned
+Out:|  -
 Example(s):	|\| Set Request Header \| Content-Type \| To \| application/json \|
 
-Value From Request Header Matching|Extracts a value from a request header using a regular expression (regex) matcher. In the expression, use parentheses () to indicate the section to be extracted.
---|--
-In:  request header,<br/> match expression|Out: the matched value
+||Value From Request Header Matching|
+--\|:--
+Description:|Extracts a value from a request header using a regular expression (regex) matcher. In the expression, use parentheses () to indicate the section to be extracted.
+In:|  request header,  match expression
+Out:| the matched value
 Example(s):	|\|$format=\|Value from request header\|Accept\|matching\|application/(.+)\| 
 Note:|Sometimes request headers don’t get set until just before the request gets executed. An example is Content-Length, so you can only interrogate that after the REST call has been made.
 
-Value From Response Header Matching|Extracts a value from a response header using a regular expression (regex) matcher. In the expression, use parentheses () to indicate the section to be extracted.
---|--
-In:  response header to be examined,<br/> the match expression|Out: the matched value
+||Value From Response Header Matching|
+--|:--
+Description:|Extracts a value from a response header using a regular expression (regex) matcher. In the expression, use parentheses () to indicate the section to be extracted.
+In:|response header to be examined, the match expression
+Out:| the matched value
 Example(s):	|\|$len=\| Value from response header \|Content-Length\| matching \|(\d+)\| 
 
-Value From Response Matching|Extracts a value from a response using a matcher. <br/>It uses Regex, XPath or JSON query based on the Content-Type. 
---|--
-In:  the match expression|Out:  the matched value
+||Value From Response Matching|
+--|:--
+Description:|Extracts a value from a response using a matcher. <br/>It uses Regex, XPath or JSON query based on the Content-Type. 
+In:|  the match expression
+Out:|  the matched value
 Example(s):<br/>Text:<br/>JSON:<br/>XML:|\| $id= \| Value from response matching \| "ResponseText":"(\d+)" \|<br/>\| $id= \| Value from response matching \| ResponseText           \|<br/>\| $id= \| Value from response matching \| //a:entry[1]//d:Id     \|
 
 ##	Properties for Object Fixture
@@ -299,73 +327,99 @@ TEXT|Regex|Content-Length: (/d+)|Returns value between ()
 
 These are the available instructions in the Content Handler fixture:
 
-Add To At|<div style="width:600px">Add the content of an object into another object</div>
---|--
-in: the object to add,<br/>the object to be added to,<br/>the locator where it needs to be added|Out: whether or not the operation succeeded
+||Add To At|
+--|:--
+Description:|Add the content of an object into another object
+in:| the object to add, the object to be added to, the locator where it needs to be added
+Out:| whether or not the operation succeeded
 Example(s):	|\| Add \| $contributor \| to \| $article \| at \| //a:entry[2]//m:properties \|
 Note:|not supported for text objects
 
-Classes In|<div style="width:600px">Return a list of classes in an assembly</div>
---|--
-In: the path to the assembly|Out: list of classes in that assembly
+||Classes In|
+--|:--
+Description:|Return a list of classes in an assembly
+In:| the path to the assembly
+Out:| list of classes in that assembly
 Example(s):	|\| show \| classes in \| RestTests.dll \|
 
-Create Object From|Create a new object from a string. It will establish the format by trying to parse it into each of the supported formats, and using the format for which parsing succeeds. 
---|--
-In: the string to be transformed|Out: the object, to be assigned to a FitNesse symbol
+||Create Object From| 
+--|:--
+Description:|Create a new object from a string. It will establish the format by trying to parse it into each of the supported formats, and using the format for which parsing succeeds.
+In:|the string to be transformed
+Out:| the object, to be assigned to a FitNesse symbol
 Example(s):	|\| $body= \| Create Object From \| {} \|
 Note:| Parsing a string to text always succeeds. So if the string can’t be parsed to JSON or XML, it will return as a TEXT object
 
-Create Object From|Create a new object of a specified type from a string
---|--
-In: the required object type, <br/>the string to be transformed|Out: the object, to be assigned to a FitNesse symbol
+||Create Object From|
+--|:--
+Description:|Create a new object of a specified type from a string
+In:|the required object type, the string to be transformed
+Out:| the object, to be assigned to a FitNesse symbol
 Example(s):	|\| $body= \| create \| text \| object from \| {} \|
 Note: |Valid values for object type are json, text and xml
 
-Create Object From Type In Assembly<br/>[With Params]|Create an object modeled after a class in a .Net assembly
---|--
-In: the required object type,<br/> the name of the class,<br/> the assembly name<br/> [, the parameter list]|Out: the object, to be assigned to a FitNesse symbol
+||Create Object From Type In Assembly [With Params]|
+--|:--
+Description:|Create an object modeled after a class in a .Net assembly
+In:|the required object type,  the name of the class,  the assembly name [, the parameter list]
+Out:| the object, to be assigned to a FitNesse symbol
 Example(s):	|\|Create\|json\|object from type\|RestTests.ManyTypes\|in assembly\|RestTests.dll\|
 Note:|Valid values for object type are json, text and xml
 
-Delete From|Delete a property
---|--
-In: the property query,<br/>the object to be used|Out: whether or not the operation succeeded
+||Delete From|
+--|:--
+Description:|Delete a property
+In:| the property query,the object to be used
+Out:| whether or not the operation succeeded
 Example(s):	|\| delete \| StringArray[1] \| from \| $testobject \|
 
-Evaluate On|Evaluate a query<br/>(regex for TEXT, JPath for JSON, XPath for XML)
---|--
-In: the evaluate query<,br/>the object to be used|Out: the result of the evaluation
+||Evaluate On|
+--|:--
+Description:|Evaluate a query (regex for TEXT, JPath for JSON, XPath for XML)
+In:| the evaluate query, the object to be used
+Out:| the result of the evaluation
 Example(s):	|\| $result= \| evaluate \|/a/b[@class=’q’]\| on \| $testobject \|
 
-Load Object From|Create a new object from file content. It will establish the format by trying to parse it into each of the supported formats, and using the format for which parsing succeeds. 
---|--
-In: the path to the file|Out: the object, to be assigned to a FitNesse symbol
+||Load Object From| 
+--|:--
+Description:|Create a new object from file content. It will establish the format by trying to parse it into each of the supported formats, and using the format for which parsing succeeds.
+In:| the path to the file
+Out:| the object to be assigned to a FitNesse symbol
 Example(s):	|\| $body= \| Load Object From \| c:\data\test.json \|
 Note:|If the file contains binary data, an ArgumentException will be thrown. If the file does not contain binary data and can’t be parsed to JSON or XML, it will return as a TEXT object.
 
-Properties Of|Return locators to all properties of a certain element in the object
---|--
-In: the object to be used,<br/>the property query to start|	Out: a list of locators (unique paths to the properties)
+||Properties Of|
+--|:--
+Description:|Return locators to all properties of a certain element in the object
+In:| the object to be used, the property query to start
+Out:| a list of locators (unique paths to the properties)
 Example(s):	|\| show \| properties \| Customer.addr \|of \| $response \| 
 
-Property Set Of Contains Value Like|Return whether any of the specified properties contain a value matching the specified glob (with *? wildcards). 
---|--
-In: the property query (can be<br/>empty, then “all” is assumed),<br/>the object to be used,<br/>the glob pattern to match|Out: whether or not the value of any of the specified properties matches the glob pattern
+||Property Set Of Contains Value Like|
+--|:--
+Description:|Return whether any of the specified properties contain a value matching the specified glob (with *? wildcards). 
+In:|the property query (can be empty, then "all" is assumed), the object to be used, the glob pattern to match
+Out:| whether or not the value of any of the specified properties matches the glob pattern
 Example(s):	|\| property set \| "(.*?)" \| of \| $textObject \| contains value like \| Test \|
 
-Property Type Of|Return the type of a property
---|--
-In: the property query,<br/>the object to be used|Out: the property type, null if not found
+||Property Type Of|
+--|:--
+Description:|Return the type of a property
+In:| the property query, the object to be used
+Out:| the property type (null if not found)
 Example(s):	|\| $type= \|property type \| Customer.id \|of \| $response \| 
 
-Property Value Of|Return the value of a property
---|--
-In: the property query,<br/>the object to be used|Out: the property value, null if not found
+||Property Value Of|
+--|:--
+Description:|Return the value of a property
+In:| the property query, the object to be used
+Out:| the property value (null if not found)
 Example(s):	|\| $id= \|property value \| Customer.id \|of \| $response \| 
 
-Set Property Value Of To|Set the value of an existing property
---|--
-In: the required property query, <br/>the object to be used,<br/>the new value|Out: whether or not the operation succeeded
+||Set Property Value Of To|
+--|:--
+Description:|Set the value of an existing property
+In:| the required property query, the object to be used, the new value
+Out:| whether or not the operation succeeded
 Example(s):	|\|set property value\|Customer.addr.city\|of\|$response\|to\|Rotterdam\|
 Note:|Cannot be used to create new properties, only change the value of existing ones
