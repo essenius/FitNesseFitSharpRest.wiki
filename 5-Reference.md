@@ -305,7 +305,7 @@ in: the object to add,<br/>the object to be added to,<br/>the locator where it n
 Example(s):	|\| Add \| $contributor \| to \| $article \| at \| //a:entry[2]//m:properties \|
 Note:|not supported for text objects
 
-Classes In|Return a list of classes in an assembly
+Classes In|<div style="width:600px">Return a list of classes in an assembly</div>
 --|--
 In: the path to the assembly|Out: list of classes in that assembly
 Example(s):	|\| show \| classes in \| RestTests.dll \|
