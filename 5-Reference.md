@@ -158,7 +158,7 @@ Out:|  -
 Example(s):	|\| Set Request Header \| Content-Type \| To \| application/json \|
 
 ||Value From Request Header Matching|
---\|:--
+--|:--
 Description:|Extracts a value from a request header using a regular expression (regex) matcher. In the expression, use parentheses () to indicate the section to be extracted.
 In:|  request header,  match expression
 Out:| the matched value
