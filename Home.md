@@ -1,6 +1,8 @@
 Welcome to the FitNesseFitSharpRest wiki!
 
-## Testing REST APIs
+# Testing REST APIs
+
+## Introduction
 
 I'll assume you know what REST is, but if you want to brush up your knowledge, a nice [introduction](https://code.tutsplus.com/tutorials/a-beginners-guide-to-http-and-rest--net-16340) is available online.
 
