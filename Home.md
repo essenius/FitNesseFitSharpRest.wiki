@@ -19,5 +19,5 @@ This repo contains a fixture that allows you to test REST services and examine t
 
 Let's get started with the different types of [REST Requests](1-REST-Requests). Or go directly to Handling [JSON](2-Handling-JSON-Payloads) , [XML](3-Handling-XML-Payloads)  or [Text](4-Handling-Text-Payloads) payloads. You can also check the [Reference](5-Reference).
 
-[Acceptance Testing Wiki](https://github.com/essenius/AcceptanceTesting/wiki)
+[Acceptance Testing Wiki](../../AcceptanceTesting/wiki)
 
