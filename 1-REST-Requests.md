@@ -60,7 +60,7 @@ It is also possible to have a look at the request headers, e.g. for debugging pu
 The result should be: 
 ![Request Information](images/RequestInfo.png)
 
-Besides showing the request headers with or without filtering, you can also extract data from the request or response headers, and for that you can use regular expressions. The first example of that shows how you can get the part of the Accept header after application/. The `Accept` header contains `application/json`, so this returns only `json`. The second example shows how to retrieve the content length from the response into a FitNesse symbol. The last line shows how to show the request body.
+Besides showing the request headers with or without filtering, you can also extract data from the request or response headers, and for that you can use regular expressions. The first example of that shows how you can get the part of the `Accept` header after `application/`. The `Accept` header contains `application/json`, so this returns only `json`. The second example shows how to retrieve the content length from the response into a FitNesse symbol. The last line shows how to show the request body.
 
 ## A DELETE Request
 
