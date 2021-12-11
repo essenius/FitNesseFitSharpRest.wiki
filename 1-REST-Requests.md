@@ -51,11 +51,11 @@ The first example shows how you can return only the `Content-Length` and `Conten
 It is also possible to have a look at the request headers, e.g. for debugging purposes:
 
 ```
-!|script                                                                    |
-|show  |Request Headers without   |[Authorization]                          |
-|show  |value from request header |[Accept       |matching|application/(.*).|
-|$size=|value from response header|Content-Length|matching|(\d+)            |
-|show  |request body                                                        |
+!|script                                                                   |
+|show  |Request Headers without   |[Authorization]                         |
+|show  |value from request header |[Accept       |matching|application/(.*)|
+|$size=|value from response header|Content-Length|matching|(\d+)           |
+|show  |request body                                                       |
 ```
 The result should be: 
 ![Request Information](images/RequestInfo.png)
