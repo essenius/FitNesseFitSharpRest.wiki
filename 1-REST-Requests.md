@@ -3,7 +3,7 @@ We assume that you have FitNesse installed and running, according to the instruc
 
 You can find the page we use here at http://localhost:8080/FitSharpDemos.RestSuite.TypicodeDemo, but you can also create your own Wiki page and follow along.
 
-## A simple Post request
+## A simple POST request
 Let's start by creating a POST request. Several simple fake REST services for testing are available at the [Typicode](http://jsonplaceholder.typicode.com/) site. They allow you to test GET, POST, PUT and DELETE commands, and it uses JSON for both the request and the response. One of its end points is `posts`, which allows you to work with (fake) articles.
 
 First we define a few libraries that we need (you can also do this in a `SetUp` page):
@@ -62,7 +62,7 @@ The result should be:
 
 Besides showing the request headers with or without filtering, you can also extract data from the request or response headers, and for that you can use regular expressions. The first example of that shows how you can get the part of the `Accept` header after `application/`. The `Accept` header contains `application/json`, so this returns only `json`. The second example shows how to retrieve the content length from the response into a FitNesse symbol. The last line shows how to show the request body.
 
-## A Delete Request
+## A DELETE Request
 
 To show that we can use the data we retrieved earlier, let’s try to delete the post we just entered.  Since sending a command and checking the status code is something we do quite a bit, we create a scenario table for that (put that just under the Library table, above the script tables):
 
@@ -83,7 +83,7 @@ This will (pretend to) delete the item that we have just added. This also shows 
 
 ![Delete Successful with code 200](images/Delete.png)
 
-##	A GET Request - Handling and Displaying Lists
+## A GET Request - Handling and Displaying Lists
 For our next test we are going to request a list of all users:
 
 ```
