@@ -62,7 +62,7 @@ The result should be:
 
 Besides showing the request headers with or without filtering, you can also extract data from the request or response headers, and for that you can use regular expressions. The first example of that shows how you can get the part of the `Accept` header after `application/`. The `Accept` header contains `application/json`, so this returns only `json`. The second example shows how to retrieve the content length from the response into a FitNesse symbol. The last line shows how to show the request body.
 
-## A DELETE Request
+## A Delete Request
 
 To show that we can use the data we retrieved earlier, let’s try to delete the post we just entered.  Since sending a command and checking the status code is something we do quite a bit, we create a scenario table for that (put that just under the Library table, above the script tables):
 
