@@ -51,14 +51,13 @@ The first example shows how you can return only the `Content-Length` and `Conten
 It is also possible to have a look at the request headers, e.g. for debugging purposes:
 
 ```
-!|script                                                                 |
-|show  |Request Headers without   |[Authorization]                       |
-|show  |request headers           |[Accept, Content-Type, Content-Length]|
-|$size=|value from response header|Content-Length   |matching   |(\d+)   |
-|check |response                  |                                      |
-The result should be: 
+!|script                                                                    |
+|show  |Request Headers without   |[Authorization]                          |
+|show  |value from request header |[Accept       |matching|application/(.*).|
+|$size=|value from response header|Content-Length|matching|(\d+)            |
+|show  |request body                                                        |
 ```
-
+The result should be: 
 ![Request Information](images/RequestInfo.png)
 
 Besides showing the request headers with or without filtering, you can also extract data from the request or response headers, and for that you can use regular expressions. The first example of that shows how you can get the part of the Accept header after application/. The `Accept` header contains `application/json`, so this returns only `json`. The second example shows how to retrieve the content length from the response into a FitNesse symbol. The last line shows how to show the request body.
