@@ -1,10 +1,10 @@
-XML payloads are handled similarly to JSON payloads. We show that with an OData example service.
+XML payloads are handled similarly to Json payloads. We show that with an OData example service.
 However, there are a few things we need to configure, because this is a special kind of XML, namely Atom.
 
 ## Configuring for Atom
 For changing the default configuration, we use the Rest Config table. This table should be the first table on a page.
 It configures the REST fixture for use of Atom payloads, and sets a namespace key as well.
-With this, we make implicit namespaces explicit, so they can be foimd in XPath queries.
+With this, we make implicit namespaces explicit, so they can be found in XPath queries.
 
 ```
 !|table:Rest Config                              |
@@ -26,7 +26,7 @@ Here is the call to the OData service:
 |$response=   |Response Object                                                      |
 ```
 
-As you can see, the fixture figured out that we are now using an XML object and not a JSON object.
+As you can see, the fixture figured out that we are now using an XML object and not a Json object.
 
 ![Get an Atom payload](images/AtomGet.png)
 
@@ -64,4 +64,4 @@ We can validate that it’s there via a query:
 ```
 ![Query Showing Added Property](images/QueryShowingAddedProperty.png)
 
-Now we have a feel for both JSON and XML payloads, let's have a look at the last one, [text payloads](4-Handling-Text-Payloads).
+Now we have a feel for both Json and XML payloads, let's have a look at the last one, [text payloads](4-Handling-Text-Payloads).
