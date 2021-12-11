@@ -1,5 +1,5 @@
 
-Since the payload for a REST service is not prescribed, it can return something else than XML or JSON. In that case, you can use the Text object. This supports the use of regular expressions to extract values from the payload. 
+Since the payload for a REST service is not prescribed, it can return something else than XML or Json. If the result is not binary, you can use the Text object for those cases. This supports the use of regular expressions to extract values from the payload. 
 
 Let’s have a look how that works. We use another REST API from FitNesse, the names responder. This simply returns the names of all the child pages of a page.
 
@@ -23,10 +23,10 @@ This is what the result should look like:
 ```
 
 The table table returns all matches for the regular expression `([a-zA-Z]*)Test`. The value it is looking for is within the parentheses – i.e. a group. It will search for all occurrences of a series of uppercase and/or lowercase letters followed by `Test`, and will return those series of letters (i.e. without `Test`). 
-Note the use of !- and -! around the regular expression. This is to tell FitNesse not to try and interpret what's in between as Wiki markup, but use it as is.
+Note the use of `!-` and `-!` around the regular expression. This is to tell FitNesse not to try and interpret what's in between as Wiki markup, but use it as is.
 
 ![Table Properties For Object with Regex](images/TablePropertiesForObjectRegex.png)
 
-You can also use the other tables as described in the JSON and XML examples. Even changing and deleting works to some extent. 
+You can also use the other tables as described in the Json and XML examples. Even changing and deleting works to some extent. 
 
 NOw you have had a bird's eye view of the REST fixture, why don't you check out the [Reference](5-Reference)?
