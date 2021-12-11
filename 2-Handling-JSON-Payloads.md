@@ -1,14 +1,9 @@
 On the previous page we discussed the different [REST Request Types](1-REST-Requests). Now we're going to discuss the capabitities to create, examine and manipulate JSON payloads.
 
-## Creating JSON Payloads from .Net Assemblies
-We already saw how we can hand-craft a payload and provide that to a service in the request. But especially for larger objects with lots of data, that would quickly become tedious and error prone to manage. Therefore, there is also a fixture that facilitates handling of objects, called Content Handler. The first thing we will show is how to create a JSON object from a .Net assembly:
+## Creating Json Payloads from .Net Assemblies
+We already saw how we can hand-craft a payload and provide that to a service in the request. But especially for larger objects with lots of data, that would quickly become tedious and error prone to manage. Therefore, there is also a fixture that facilitates handling of objects, called Content Handler. The first thing we will show is how to create a Json object from a .Net assembly using the fixture function `Create Object From Type`.
 
-```
-!|script     |Content Handler                                                                              |
-|$testobject=|Create|json|object from type|RestTests.ManyTypes|in assembly|RestTests.dll|with params|[true]|
-```
-
-This fixture will execute the constructor of an object with specified parameters (can be strings, integers, floats or Booleans, but no objects) and transform it into a JSON object, which you can assign to a symbol. Then, you can use decision tables, table tables or query tables to examine the values of the object.
+This function will execute the constructor of an object with specified parameters (can be strings, integers, floats or Booleans, but no objects) and transform it into a Json object, which you can assign to a symbol. Then, you can use decision tables, table tables or query tables to examine the values of the object.
 Let’s have a look at the C# object:
 ```c#
     public class ManyTypes
@@ -60,14 +55,14 @@ Let’s have a look at the C# object:
         }
     }
 ```
-Here is how to create a JSON object from this:
+Here is how to create a Json object from this:
 ```
 !|script     |Content Handler                                                                              |
 |$testobject=|Create|json|object from type|RestTests.ManyTypes|in assembly|RestTests.dll|with params|[true]|
 ```
-The command will instantiate a `ManyTypes` object by calling its constructor with a `bool` parameter, and will then convert that into a JSON object, including all assigned values. Let’s have a look what we can do with this.
+The command will instantiate a `ManyTypes` object by calling its constructor with a `bool` parameter, and will then convert that into a Json object, including all assigned values. Let’s have a look what we can do with this.
 
-## Using Decision Tables to Examine and Change JSON Payloads
+## Using Decision Tables to Examine and Change Json Payloads
 
 Here is an example of a decision table based on the Properties for Object fixture. It asserts whether the `StringArray` property is of type `Array` and contains the JSON array `["Hi","There"]`, whether `DecimalValue` is a `Float` with value `300.5`, whether `StringValue` is a `String` with value `string value`, and whether `DoubleValue` is a `Float` with value of about (~) `3.14159`.
 ```
@@ -93,9 +88,9 @@ You can also change the values of existing properties with this decision table. 
 
 Notice how the values are no longer green - it is used as input, not as output.
 
-## Creating JSON Payloads with FitNesse REST Services
+## Creating Json Payloads with FitNesse REST Services
 
-FitNesse itself supports REST services as well, so you can call FitNesse services from within the REST tester fixture. One of the neat features is that you can convert a FitNesse wiki table into a JSON object. Here is an example test case that uses this functionality.
+FitNesse itself supports REST services as well, so you can call FitNesse services from within the REST tester fixture. One of the neat features is that you can convert a FitNesse wiki table into a Json object. Here is an example test case that uses this functionality.
 
 First, we show the definition of the table (which we store into page RestSuite.RestTest.BodyPage):
 ```
@@ -109,7 +104,7 @@ First, we show the definition of the table (which we store into page RestSuite.R
 ||     |zip   |60083              |
 ||phone|555-1212                  |
 ```
-Next, we create a JSON object from that:
+Next, we create a Json object from that:
 ```
 !|script|RestTester|http://localhost:8080                                |
 |Send   |Get       |to|RestSuite.RestTest.BodyPage?packet|expect code|200|
@@ -125,12 +120,12 @@ Now we have created an object, we want to check whether it indeed contains the r
 !|table: properties for object|$body|tables[0].Customer|
 ```
 
-This will show all properties of the JSON object `$body` under property `tables[0].Customer`:
+This will show all properties of the Json object `$body` under property `tables[0].Customer`:
 
 ![Properties For Object As Table Table](images/TablePropertiesForObject.png)
 
 Notice how we are using the same fixture `Properties For Object`, that we used as a Decision Table above, now as a Table Table.
-If the return type is `Object` or `Array`, the return value will be a JSON payload. Others are string values (even if they contain numbers) without quotes. This is because the payload originated from a FitNesse page, and that conversion process does not distinguish strings or numerical values.
+If the return type is `Object` or `Array`, the return value will be a Json payload. Others are string values (even if they contain numbers) without quotes. This is because the payload originated from a FitNesse page, and that conversion process does not distinguish strings or numerical values.
 
 ## Using Query and Subset Query Tables to Check Responses
 If you want to check values rather than show them, you can use a decision table as shown above, but you can also use a query table. The difference is that a query table returns all properties that meet the given criteria (which you can then check against) and a decision table only checks the properties that you specify. Also, you cannot use query tables to assign values, only retrieve them. 
@@ -157,4 +152,4 @@ In other words, FitNesse discovered that there is a property that you didn’t s
 
 Now the test passes, despite that it didn’t specify the zip property.
 
-We now know how we can handle JSON payloads. Let's have a look [how it works with XML](3-Handling-XML-Payloads).
+We now know how we can handle Json payloads. Let's have a look [how it works with XML](3-Handling-XML-Payloads).
