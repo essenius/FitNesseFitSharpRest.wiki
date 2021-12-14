@@ -27,6 +27,8 @@ Note the use of `!-` and `-!` around the regular expression. This is to tell Fit
 
 ![Table Properties For Object with Regex](images/TablePropertiesForObjectRegex.png)
 
+Notice the `Property` column. It contains the regular expression that gives exactly the nth result. That is done by surrounding the provided expression with a non-matching group (otherwise that would be the returned value, and we don’t want that), and then looking for that n times. Also notice that the Value column contains the page name without Test, and the last page is not returned as it does not contain `Test`.
+
 You can also use the other tables as described in the Json and XML examples. Even changing and deleting works to some extent. 
 
-NOw you have had a bird's eye view of the REST fixture, why don't you check out the [Reference](5-Reference)?
+Now you have had a bird's eye view of the REST fixture, why don't you check out the [Reference](5-Reference)?
