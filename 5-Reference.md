@@ -364,7 +364,7 @@ Note: |Valid values for object type are json, text and xml
 Description:|Create an object modeled after a class in a .Net assembly
 In:|the required object type,  the name of the class,  the assembly name [, the parameter list]
 Out:| the object, to be assigned to a FitNesse symbol
-Example(s):	|\|Create\|json\|object from type\|RestTests.ManyTypes\|in assembly\|RestTests.dll\|
+Example(s):	|\| Create \| json \| object from type \| RestTests.ManyTypes \| in assembly \| RestTests.dll \|
 Note:|Valid values for object type are json, text and xml
 
 ||Delete From|
@@ -422,5 +422,5 @@ Example(s):	|\| $id= \|property value \| Customer.id \|of \| $response \|
 Description:|Set the value of an existing property
 In:| the required property query, the object to be used, the new value
 Out:| whether or not the operation succeeded
-Example(s):	|\|set property value\|Customer.addr.city\|of\|$response\|to\|Rotterdam\|
+Example(s):	|\| set property value \| Customer.addr.city \| of \| $response \| to \| Rotterdam \|
 Note:|Cannot be used to create new properties, only change the value of existing ones
