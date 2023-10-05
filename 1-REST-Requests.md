@@ -1,7 +1,7 @@
 On this page, we'll introduce all the request types that you can use in your tests.
 We assume that you have FitNesse installed and running, according to the instructions in the [readme](..). 
 
-If you're running FitNesse already, you can find the page we use here at http://localhost:8080/FitSharpDemos.RestSuite.TypicodeDemo, but you can also create your own Wiki page and follow along.
+You can find the page we use here at http://localhost:8080/FitSharpDemos.RestSuite.TypicodeDemo, but you can also create your own Wiki page and follow along.
 
 ## A simple POST request
 Let's start by creating a POST request. Several simple fake REST services for testing are available at the [Typicode](http://jsonplaceholder.typicode.com/) site. They allow you to test GET, POST, PUT and DELETE commands, and it uses JSON for both the request and the response. One of its end points is `posts`, which allows you to work with (fake) articles.
